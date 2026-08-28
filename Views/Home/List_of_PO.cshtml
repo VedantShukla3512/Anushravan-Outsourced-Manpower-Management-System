@@ -1,0 +1,115 @@
+﻿
+    <title>List of POs</title>
+
+   
+
+    
+    <link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .table thead {
+            background-color: #00bcd4;
+            color: white;
+        }
+
+        .status-green {
+            background-color: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .status-red {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .btn-approve {
+            background-color: orange;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+        }
+    </style>
+
+
+    <div class="container mt-4">
+        <h4 class="text-center mb-4">List of POs</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center" id="poTable">
+                <thead>
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>PO Number</th>
+                        <th>PO Description</th>
+                        <th>EIC</th>
+                        <th>Vendor Name</th>
+                        <th>PO Start</th>
+                        <th>PO End</th>
+                        <th>Form VII (Start)</th>
+                        <th>Approved Start</th>
+                        <th>Form VII (End)</th>
+                        <th>Approved End</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><a href="#">5300036303</a></td>
+                        <td>HIRING OF 03 NOS BUSES (HMV)...</td>
+                        <td>RAJINDER KUMAR<br><small>SR MANAGER (HR)</small></td>
+                        <td>M/s. AJAY KUMAR GUPTA & COMPANY</td>
+                        <td>01/04/2022</td>
+                        <td>31/03/2025</td>
+                        <td><div class="status-green">Commencement Form-VII</div></td>
+                        <td>Approved on<br>04/04/2025<br>12:02:58 PM</td>
+                        <td><div class="status-red">Completion Form-VII</div></td>
+                        <td>Approved on<br>04/04/2025<br>12:02:58 PM</td>
+                        <td><div class="status-red">Completion Form-VII</div></td>
+                        <td><button class="btn btn-approve">Approve</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><a href="#">5300038982</a></td>
+                        <td>Maintenance Support Services...</td>
+                        <td>ANKIT YADAV<br><small>SR OFFICER (EIS)</small></td>
+                        <td>M/s. ACTRON SECURITY SYSTEM (P) LTD</td>
+                        <td>08/06/2023</td>
+                        <td>07/06/2025</td>
+                        <td><div class="status-green">Commencement Form-VII</div></td>
+                        <td>Approved on<br>04/04/2025<br>12:03:04 PM</td>
+                        <td><div class="status-red">Completion Form-VII</div></td>
+                        <td>Approved on<br>04/04/2025<br>12:03:04 PM</td>
+                        <td><div class="status-red">Completion Form-VII</div></td>
+                        <td><button class="btn btn-approve">Approve</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+   
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#poTable').DataTable({
+                "pageLength": 10,
+                "lengthMenu": [10, 20, 30, 40, 50]
+            });
+        });
+    </script>
+

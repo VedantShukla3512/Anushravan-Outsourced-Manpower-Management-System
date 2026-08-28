@@ -1,0 +1,81 @@
+﻿
+    <title>Authorization Entry</title>
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h4 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+            h4 span {
+                color: #f5b400;
+                font-style: italic;
+            }
+
+        .mandatory {
+            color: red;
+            font-size: 0.85rem;
+        }
+
+        .btn-custom {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+    </style>
+
+
+    <div class="form-container">
+        <h4><strong>Authorization</strong> <span>Entry</span></h4>
+
+        <form>
+            <div class="mb-3 row">
+                <label for="cpf" class="col-sm-3 col-form-label"><strong>User CPF <span class="mandatory">*</span></strong></label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control" id="cpf" placeholder="Enter CPF">
+                </div>
+            </div>
+
+            <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label"><strong>Access Permission <span class="mandatory">*</span></strong></label>
+                <div class="col-sm-9 d-flex align-items-center gap-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="permission" id="grant" value="grant">
+                        <label class="form-check-label" for="grant">Grant</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="permission" id="revoke" value="revoke">
+                        <label class="form-check-label" for="revoke">Revoke</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3 form-check ms-3">
+                <input type="checkbox" class="form-check-input" id="deptOnly">
+                <label class="form-check-label" for="deptOnly">Giving access to my department user's only.</label>
+            </div>
+
+            <p class="mandatory ms-3">* Mandatory fields</p>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-custom px-4">ADD USER</button>
+            </div>
+        </form>
+    </div>
+

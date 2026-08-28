@@ -1,0 +1,85 @@
+﻿
+    <title>PO's Pending for Vertigo Test</title>
+
+   
+
+   
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <style>
+        thead tr {
+            background-color: #add8e6 !important;
+        }
+
+        .dataTables_wrapper .dataTables_filter {
+            float: right;
+            text-align: right;
+        }
+
+        .dataTables_wrapper .dataTables_length {
+            float: left;
+        }
+
+        .container {
+            margin-top: 30px;
+        }
+    </style>
+
+
+    <div class="container">
+        <h4 class="text-center mb-4">List of <span class="fw-bold" style="color:orange">PO's Pending for Vertigo Test</span></h4>
+
+        <table class="table table-bordered text-center align-middle" id="vertigoTable" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Work Order No.</th>
+                    <th>WO Description</th>
+                    <th>Contractor Name</th>
+                    <th>EIC Name</th>
+                    <th>No. of Pending Workers for Vertigo Test</th>
+                    <th>Schedule Test</th>
+                    <th>Test Results</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>WO-12345</td>
+                    <td>Maintenance Work</td>
+                    <td>M/s ABC Pvt Ltd</td>
+                    <td>John Doe</td>
+                    <td>10</td>
+                    <td>10/07/2025</td>
+                    <td>Pending</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>WO-67890</td>
+                    <td>Electrical Installation</td>
+                    <td>M/s XYZ Ltd</td>
+                    <td>Jane Smith</td>
+                    <td>7</td>
+                    <td>12/07/2025</td>
+                    <td>Pending</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('#vertigoTable').DataTable({
+                pageLength: 10,
+                lengthMenu: [10, 20, 30, 40, 50],
+                searching: true,
+                ordering: true
+            });
+        });
+    </script>
+
+

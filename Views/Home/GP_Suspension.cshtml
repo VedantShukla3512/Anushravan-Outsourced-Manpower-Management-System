@@ -1,0 +1,172 @@
+﻿
+    <title>Gate Pass Suspension Requests</title>
+
+   
+
+    
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #003366;
+            color: white;
+        }
+
+        .dataTables_wrapper .dataTables_filter {
+            float: left !important;
+            text-align: left;
+        }
+
+        .dataTables_wrapper .dataTables_length {
+            float: right !important;
+            text-align: right;
+        }
+
+        .btn-approve {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-reject {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+
+
+    <h2>List of Pending Requests for Gate Pass <strong>Suspension</strong></h2>
+
+    <div class="table-responsive">
+        <table id="suspensionTable" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>GP No.</th>
+                    <th>WO No.</th>
+                    <th>Labour Name</th>
+                    <th>EIC</th>
+                    <th>Vendor Name</th>
+                    <th>Suspension Type</th>
+                    <th>GP Validity</th>
+                    <th>Days of Suspension</th>
+                    <th>Date till Suspended</th>
+                    <th>Reason of Suspension</th>
+                    <th>Security Remarks</th>
+                    <th>Approve Request</th>
+                    <th>Reject Request</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>1</td>
+                    <td>GP1234</td>
+                    <td>WO5678</td>
+                    <td>John Doe</td>
+                    <td>EIC001</td>
+                    <td>ABC Pvt Ltd</td>
+                    <td>Temporary</td>
+                    <td>31-Dec-2025</td>
+                    <td>10</td>
+                    <td>10-Jun-2025</td>
+                    <td>Misconduct</td>
+                    <td>Checked</td>
+                    <td><button class="btn btn-sm btn-approve">Approve</button></td>
+                    <td><button class="btn btn-sm btn-reject">Reject</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>GP2235</td>
+                    <td>WO6587</td>
+                    <td>Priya Singh</td>
+                    <td>EIC002</td>
+                    <td>XYZ Constructions</td>
+                    <td>Permanent</td>
+                    <td>30-Nov-2025</td>
+                    <td>15</td>
+                    <td>15-Jun-2025</td>
+                    <td>Unauthorized Absence</td>
+                    <td>Informed</td>
+                    <td><button class="btn btn-sm btn-approve">Approve</button></td>
+                    <td><button class="btn btn-sm btn-reject">Reject</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>GP3236</td>
+                    <td>WO7598</td>
+                    <td>Ravi Kumar</td>
+                    <td>EIC003</td>
+                    <td>BuildTech Ltd</td>
+                    <td>Temporary</td>
+                    <td>15-Dec-2025</td>
+                    <td>5</td>
+                    <td>09-Jun-2025</td>
+                    <td>Equipment Misuse</td>
+                    <td>Pending</td>
+                    <td><button class="btn btn-sm btn-approve">Approve</button></td>
+                    <td><button class="btn btn-sm btn-reject">Reject</button></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>GP4237</td>
+                    <td>WO8609</td>
+                    <td>Neha Verma</td>
+                    <td>EIC004</td>
+                    <td>InfraCore</td>
+                    <td>Permanent</td>
+                    <td>01-Jan-2026</td>
+                    <td>7</td>
+                    <td>12-Jun-2025</td>
+                    <td>Safety Violation</td>
+                    <td>Reviewed</td>
+                    <td><button class="btn btn-sm btn-approve">Approve</button></td>
+                    <td><button class="btn btn-sm btn-reject">Reject</button></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>GP5238</td>
+                    <td>WO9610</td>
+                    <td>Amit Shah</td>
+                    <td>EIC005</td>
+                    <td>Omkar Infra</td>
+                    <td>Temporary</td>
+                    <td>25-Dec-2025</td>
+                    <td>3</td>
+                    <td>06-Jun-2025</td>
+                    <td>Late Reporting</td>
+                    <td>Escalated</td>
+                    <td><button class="btn btn-sm btn-approve">Approve</button></td>
+                    <td><button class="btn btn-sm btn-reject">Reject</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+  
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#suspensionTable').DataTable({
+                pageLength: 10,
+                lengthMenu: [10, 20, 30, 40, 50],
+                language: {
+                    search: "Search:"
+                }
+            });
+        });
+    </script>
+
+

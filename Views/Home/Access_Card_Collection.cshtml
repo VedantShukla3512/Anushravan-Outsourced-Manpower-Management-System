@@ -1,0 +1,170 @@
+﻿
+    <title>Access Card Collection Requests</title>
+
+   
+
+    
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h4 {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn-lost {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-receive {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .table th, .table td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        div.dataTables_wrapper div.dataTables_filter {
+            text-align: left;
+        }
+
+        div.dataTables_wrapper div.dataTables_length {
+            text-align: right;
+        }
+    </style>
+
+    <div class="container-fluid mt-4">
+        <h4><strong>List of Pending Requests for <span class="text-warning">Access Card Collection</span></strong></h4>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-bordered" id="accessTable">
+                <thead class="table-info">
+                    <tr>
+                        <th>Sr Number</th>
+                        <th>PO No.</th>
+                        <th>GP No.</th>
+                        <th>Labour No.</th>
+                        <th>Worker Name</th>
+                        <th>EIC</th>
+                        <th>Vendor Name</th>
+                        <th>Cancellation Date</th>
+                        <th>Pending Days</th>
+                        <th>Card Number</th>
+                        <th>Card Lost</th>
+                        <th>Click to Receive</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>5300342327</td>
+                        <td>N03227</td>
+                        <td>1857011</td>
+                        <td>Rahul Sharma</td>
+                        <td>Chandresh Kumar Gujar</td>
+                        <td>M/s. AV GANGADHARAN</td>
+                        <td>09-09-2023</td>
+                        <td class="text-danger">632</td>
+                        <td>272223</td>
+                        <td><button class="btn btn-lost btn-sm">LOST</button></td>
+                        <td><button class="btn btn-receive btn-sm">RECEIVE</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>5300348562</td>
+                        <td>N06371</td>
+                        <td>971848</td>
+                        <td>SHIV KUMAR</td>
+                        <td>PASUMARLA NARSING RAO</td>
+                        <td>M/s. NEW MALIK</td>
+                        <td>03-10-2023</td>
+                        <td class="text-danger">608</td>
+                        <td>127184</td>
+                        <td><button class="btn btn-lost btn-sm">LOST</button></td>
+                        <td><button class="btn btn-receive btn-sm">RECEIVE</button></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>5300348595</td>
+                        <td>N06775</td>
+                        <td>2364932</td>
+                        <td>MATADEEN</td>
+                        <td>PASUMARLA NARSING RAO</td>
+                        <td>M/s. Chartered Logistics</td>
+                        <td>03-10-2023</td>
+                        <td class="text-danger">608</td>
+                        <td>124370</td>
+                        <td><button class="btn btn-lost btn-sm">LOST</button></td>
+                        <td><button class="btn btn-receive btn-sm">RECEIVE</button></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>5300348595</td>
+                        <td>N06778</td>
+                        <td>2364925</td>
+                        <td>VIRENDRA SINGH</td>
+                        <td>PASUMARLA NARSING RAO</td>
+                        <td>M/s. Chartered Logistics</td>
+                        <td>03-10-2023</td>
+                        <td class="text-danger">608</td>
+                        <td>137911</td>
+                        <td><button class="btn btn-lost btn-sm">LOST</button></td>
+                        <td><button class="btn btn-receive btn-sm">RECEIVE</button></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>5300348614</td>
+                        <td>N04965</td>
+                        <td>749424</td>
+                        <td>RAJESH KUMAR</td>
+                        <td>PASUMARLA NARSING RAO</td>
+                        <td>M/s. Srinivasa Roadways</td>
+                        <td>11-08-2023</td>
+                        <td class="text-danger">661</td>
+                        <td>137936</td>
+                        <td><button class="btn btn-lost btn-sm">LOST</button></td>
+                        <td><button class="btn btn-receive btn-sm">RECEIVE</button></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>5300348647</td>
+                        <td>N04365</td>
+                        <td>133656</td>
+                        <td>SANJEEV KUMAR</td>
+                        <td>PASUMARLA NARSING RAO</td>
+                        <td>M/s. SHREE BALAJI</td>
+                        <td>12-12-2023</td>
+                        <td class="text-danger">529</td>
+                        <td>134561</td>
+                        <td><button class="btn btn-lost btn-sm">LOST</button></td>
+                        <td><button class="btn btn-receive btn-sm">RECEIVE</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#accessTable').DataTable({
+                pageLength: 10,
+                lengthMenu: [10, 20, 30, 40, 50],
+                language: {
+                    search: "Search:"
+                }
+            });
+        });
+    </script>
+

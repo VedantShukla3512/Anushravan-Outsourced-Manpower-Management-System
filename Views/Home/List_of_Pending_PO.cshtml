@@ -1,0 +1,154 @@
+﻿
+    <title>List of POs</title>
+
+   
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn-view {
+            background-color: orange;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .form-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        table.dataTable thead {
+            background-color: #00bcd4;
+            color: white;
+        }
+
+        h4 span {
+            font-weight: bold;
+        }
+
+        .dataTables_wrapper .dataTables_filter {
+            float: right;
+            text-align: right;
+        }
+
+        .dataTables_wrapper .dataTables_length {
+            float: left;
+        }
+    </style>
+
+
+    <div class="container mt-4">
+        <h4 class="text-center mb-4">List of <span style="color: red;">Pending PO's</span></h4>
+
+        <table id="pendingTable" class="display table table-bordered text-center align-middle" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>PO Numbers</th>
+                    <th>EIC</th>
+                    <th>Vendor Name</th>
+                    <th>PO Description</th>
+                    <th>PO Validity</th>
+                    <th>EIC Status</th>
+                    <th>EIC Remarks</th>
+                    <th>Details Submitted on</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>5300038059</td>
+                    <td>SUNIL KUMAR SINGH<br><small>CH MANAGER (INSPECTION)</small></td>
+                    <td>M/s. UNIKLINGER</td>
+                    <td>HIRING SERVICES FOR STEAM TRAP SURVEY, REPAIR & RECTIFICATION WORK AT GAIL PATA</td>
+                    <td>24/12/2024</td>
+                    <td>--</td>
+                    <td>--</td>
+                    <td>--</td>
+                    <td>--</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="text-center mt-5 mb-4">List of <span style="color: green;">Approved PO's</span></h4>
+
+        <table id="approvedTable" class="display table table-bordered text-center align-middle" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>PO Numbers</th>
+                    <th>EIC</th>
+                    <th>Vendor Name</th>
+                    <th>PO Description</th>
+                    <th>PO Validity</th>
+                    <th>EIC Remarks</th>
+                    <th>HR Remarks</th>
+                    <th>Details Approved on</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>5300037220</td>
+                    <td>PAYAN SINGH ATAL<br><small>CH MANAGER (PC-MAINTENANCE)</small></td>
+                    <td>M/s. LLYOD INSULATION (INDIA) LIMITED</td>
+                    <td>HIRING OF CONTRACT SERVICES FOR REPAIRING OF COLD INSULATION...</td>
+                    <td>20/05/2023</td>
+                    <td>NEW GATEPASS PERMISSION</td>
+                    <td>Approved</td>
+                    <td>03-05-2023 12:27</td>
+                    <td>
+                        <button class='btn-view'>VIEW</button><br>
+                        <button class='form-btn mt-2'>Commencement Form-VII</button><br>
+                        <button class='form-btn mt-2'>Completion Form-VII</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>5300038423</td>
+                    <td>PARDEEP KUMAR AGRAWAL<br><small>DY GENERAL MANAGER (PC)</small></td>
+                    <td>M/s. HS Utility services</td>
+                    <td>SERVICE CONTRACT FOR CHEMICAL MATERIAL HANDLING CONTRACT...</td>
+                    <td>30/04/2024</td>
+                    <td>--</td>
+                    <td>Approved</td>
+                    <td>23-05-2023 14:23</td>
+                    <td>
+                        <button class='btn-view'>VIEW</button><br>
+                        <button class='form-btn mt-2'>Commencement Form-VII</button><br>
+                        <button class='form-btn mt-2'>Completion Form-VII</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('#pendingTable').DataTable({
+                pageLength: 10,
+                lengthMenu: [10, 20, 30, 50],
+            });
+
+            $('#approvedTable').DataTable({
+                pageLength: 10,
+                lengthMenu: [10, 20, 30, 50],
+            });
+        });
+    </script>

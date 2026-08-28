@@ -1,0 +1,251 @@
+﻿/* Styles for the body element */
+body {
+    background-color: ghostwhite; /* Sets a semi-transparent light gray background color */
+   
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin-left: 12px;
+    width: auto; /* Full viewport width */
+    height: 100%;
+    margin: 0;
+    overflow: auto; /* Enables scrolling */
+
+}
+/* Resets default margin and padding for all elements;
+   applies border-box sizing for consistent box model;
+   sets a global font style */
+* {
+    margin: 0; /* Removes default margin */
+    padding: 0; /* Removes default padding */
+    box-sizing: border-box; /* Includes padding and border in element's width/height */
+
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* Styles the sidebar as a fixed vertical navigation bar on the left side of the screen.
+   Fixed position keeps it visible during scrolling. */
+
+.sidebar {
+    position: fixed; /* Stays fixed on the viewport while scrolling */
+    top: 133px; /* Aligns to the top of the viewport */
+    left: 0; /* Aligns to the left side of the viewport */
+    height: 100%; /* Full viewport height */
+    width: 108px; /* Sidebar width */
+    background: #D3D3D3; /* Background color for the sidebar */
+    z-index: 100; /* Keeps the sidebar above other content layers */
+    transition: all 0.5s ease; /* Smooth transition for width and other changes */
+}
+
+    /* Sets the sidebar navigation to full height with vertical padding;
+   allows scrolling if content overflows */
+
+    .sidebar .nav-links {
+        height: 100%; /* Full height of sidebar */
+        padding: 5px 0 50px 0; /* Top and bottom padding */
+        overflow: auto; /* Enables scrolling if content is too long */
+    }
+
+    /* Ensures sub-menus are fully visible when sidebar is closed */
+    .sidebar.close .nav-links {
+        overflow: visible;
+    }
+
+    /* Adds spacing between icons in the sidebar */
+
+    .sidebar .nav-links li {
+        position: relative;
+        list-style: none;
+        transition: all 0.4s ease;
+    }
+
+        /* Hover effect: blue background and white icon/text */
+
+        .sidebar .nav-links li .iconhref .link_name {
+            font-size: 12px;
+            color: rgb(197, 193, 193); /* Default text color */
+        }
+
+        .sidebar .nav-links li .iconhref:hover {
+            background-color: #6bafeb;
+            width: 100px;
+            color: white;
+        }
+        /* Centers icon and text vertically and horizontally within each sidebar item */
+        .sidebar .nav-links li .iocn-link {
+            display: flex; /* Uses flexbox for layout */
+            align-items: center; /* Centers items vertically */
+            justify-content: center; /* Centers items horizontally */
+            flex-direction: column; /* Stacks icon and text vertically */
+            text-align: center;
+            /* Centers text alignment */
+        }
+
+        /* Structures each sidebar link to vertically align icon and text;
+   removes default underline for clean appearance */
+        .sidebar .nav-links li a {
+            display: flex; /* Uses flexbox for layout */
+            align-items: center; /* Centers icon and text horizontally */
+            flex-direction: column; /* Stacks icon and text vertically */
+            text-decoration: none; /* Removes underline from link text */
+        }
+
+    /* Hides link names and disables clicks when the sidebar is closed */
+    .sidebar.close .nav-links li a .link_name {
+        opacity: 0; /* Makes the text fully transparent */
+        pointer-events: none; /* Prevents interaction with hidden text */
+    }
+
+    /* Styles for the sub-menu within the sidebar navigation links */
+    /* Submenu Styling with Added Space and "Nose" Effect */
+    .sidebar .nav-links li .sub-menu {
+        position: absolute;
+        left: 65px; /* Creates space between main menu and submenu */
+        top: 0;
+        /* margin-left: 8px; */
+        background: #D3D3D3; /* Matches sidebar background color */
+        display: none;
+        padding: 10px 0;
+        border-radius: 4px;
+        z-index: 99;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        width: 150px;
+    }
+
+        /* Shows submenu on hover */
+        .sidebar .nav-links li:hover .sub-menu,
+        .sidebar .nav-links li .sub-menu:hover {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* "Nose" Effect for the Submenu */
+        .sidebar .nav-links li .sub-menu::before {
+            content: "";
+            position: absolute;
+            /* top: 15px; /* Adjusts vertical position of the arrow */
+            /*left: -8px; /* Positions the arrow closer to the main menu */
+            /* width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent; */
+            /*border-right: 8px solid rgb(117, 117, 117); /* Matches submenu background color */
+            ;
+        }
+        /* Styling for Links in the Submenu */
+        .sidebar .nav-links li .sub-menu a {
+            color: black;
+            padding: 15px 2px;
+            display: block;
+            text-decoration: none;
+            /* opacity: 0.8; */
+            font-size: 14px; /* Sets the font size to 15 pixels */
+            white-space: nowrap; /* Prevents the text from wrapping to the next line */
+            /* opacity: 0.6; /* Sets the text opacity to 60% for a slightly transparent effect */
+            transition: all 0.3s ease; /* Applies a smooth transition for all properties over 0.3 seconds */
+            height: 7px;
+        }
+
+            /* Submenu Item Hover Effect */
+            .sidebar .nav-links li .sub-menu a:hover {
+                /* background-color: blue;
+  height: 15px; */
+                /* color: white;
+  width: auto;*/
+                margin-left: 5px;
+            }
+
+    .sidebar .nav-links li.showMenu .sub-menu {
+        display: block;
+    }
+
+    /* Styles for the sub-menu when the sidebar is closed */
+    .sidebar.close .nav-links li .sub-menu {
+        position: absolute; /* Positions the sub-menu absolutely within the nearest positioned ancestor */
+        left: 100%; /* Aligns the sub-menu to the right of its parent element */
+        top: -10px; /* Positions the sub-menu 10 pixels above the top of its parent */
+        margin-top: 0; /* Resets the top margin to 0 */
+        padding: 10px 20px; /* Adds padding of 10 pixels vertically and 20 pixels horizontally */
+        border-radius: 0 6px 6px 0; /* Rounds the top right and bottom right corners of the sub-menu */
+        opacity: 0; /* Sets the sub-menu to be fully transparent */
+        display: block; /* Ensures the sub-menu is displayed as a block element */
+        pointer-events: none; /* Disables mouse interactions with the sub-menu */
+        transition: 0s; /* No transition effect applied */
+        width: auto;
+    }
+
+    /* Styles for the sub-menu when hovering over a list item in a closed sidebar */
+    .sidebar.close .nav-links li:hover .sub-menu {
+        top: 0; /* Moves the sub-menu to the top of its parent element */
+        opacity: 1; /* Sets the sub-menu to be fully opaque (visible) */
+        pointer-events: auto; /* Enables mouse interactions with the sub-menu */
+        transition: all 0.4s ease; /* Applies a smooth transition for all properties over 0.4 seconds */
+    }
+
+    /* Hides the link name in the sub-menu */
+    .sidebar .nav-links li .sub-menu .link_name {
+        display: none; /* Prevents the link name from being displayed */
+    }
+
+/* Media query for responsive design on screens 400px or narrower */
+@media screen and (max-width: 400px) {
+    .sidebar {
+        width: 240px; /* Sets the sidebar width to 240 pixels on smaller screens */
+    }
+}
+
+/* Styles for the menu icon */
+.menu-icon {
+    width: 38px; /* Sets the width of the menu icon */
+    height: 42px; /* Sets the height of the menu icon */
+    filter: brightness(0.8); /* Makes the default icon slightly darker */
+    transition: filter 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.sidebar .nav-links li .iconhref:hover .menu-icon,
+.sidebar .nav-links li .iconhref:hover .link_name {
+    filter: brightness() invert(1); /* Turns the icon and text white */
+}
+
+.iconname {
+    color: black; /* Sets the text color of the button to white */
+    text-decoration: none; /* Removes the underline from the link text */
+    font-size: 12px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Styles for the back button */
+.iconhref {
+    color: rgb(224, 217, 217); /* Sets the text color of the back button to white */
+    text-decoration: none; /* Removes the underline from the back button text */
+    font-size: 12px;
+    text-align: center;
+    font-family: 'Conv_PTC55F';
+    padding-bottom: 20px;
+    padding-top: 20px;
+    height: 80px;
+    width: 80px;
+}
+
+    /* Ensures no underline on back button when it is active or focused */
+    .iconhref:active, .iconhref:focus {
+        text-decoration: none; /* Keeps the text without an underline when clicked or focused */
+    }
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #4d4b4b;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #ccc;
+    color: white;
+    z-index: 1000;
+}

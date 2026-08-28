@@ -1,0 +1,99 @@
+﻿
+    <title>Departmental Authorization Entry</title>
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h4 {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+            h4 span {
+                color: #f5b400;
+            }
+
+        .mandatory {
+            color: red;
+            font-size: 0.9rem;
+        }
+
+        .btn-custom {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+    </style>
+
+
+    <div class="form-container">
+        <h4><strong>Departmental Authorization</strong> <span>Entry</span></h4>
+
+        <form>
+            <div class="mb-3 row">
+                <label for="cpf" class="col-sm-4 col-form-label"><strong>User CPF <span class="mandatory">*</span></strong></label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="cpf" placeholder="Enter CPF">
+                </div>
+            </div>
+
+            <div class="mb-3 row">
+                <label class="col-sm-4 col-form-label"><strong>User's Department <span class="mandatory">*</span></strong></label>
+                <div class="col-sm-8 d-flex gap-4 align-items-center">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="department" id="bis" value="BIS">
+                        <label class="form-check-label" for="bis">BIS</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="department" id="hr" value="HR">
+                        <label class="form-check-label" for="hr">HR</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="department" id="security" value="Security">
+                        <label class="form-check-label" for="security">Security</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3 row">
+                <label class="col-sm-4 col-form-label"><strong>Admin Access Permission <span class="mandatory">*</span></strong></label>
+                <div class="col-sm-8 d-flex gap-4 align-items-center">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="permission" id="grant" value="Grant">
+                        <label class="form-check-label" for="grant">Grant</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="permission" id="revoke" value="Revoke">
+                        <label class="form-check-label" for="revoke">Revoke</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3 form-check ms-3">
+                <input type="checkbox" class="form-check-input" id="deptOnly">
+                <label class="form-check-label" for="deptOnly">
+                    Giving access on request mail from concerned user's department HOD/SH.
+                </label>
+            </div>
+
+            <p class="mandatory ms-3">* Mandatory fields</p>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-custom px-4">ADD USER</button>
+            </div>
+        </form>
+    </div>
+

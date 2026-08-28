@@ -1,0 +1,126 @@
+﻿
+    <title>Welder Qualification Test List</title>
+
+    
+    
+    <link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        h4 {
+            color: #003366;
+        }
+
+        .dataTables_wrapper .dataTables_filter,
+        .dataTables_wrapper .dataTables_length {
+            margin-bottom: 10px;
+        }
+
+        .table thead {
+            background-color: #004080;
+            color: white;
+        }
+
+        .status-green {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .status-blue {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .bi-check-circle-fill,
+        .bi-x-circle-fill {
+            font-size: 1.2rem;
+        }
+    </style>
+
+    <div class="container mt-5">
+        <h4 class="text-center mb-4">List of Welders for Welder Qualification Test</h4>
+
+        <table id="welderTable" class="table table-bordered table-hover text-center align-middle shadow">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>WQ No.</th>
+                    <th>Contractor Name</th>
+                    <th>EC</th>
+                    <th>Welder Name</th>
+                    <th>Labour No.</th>
+                    <th>Work Area</th>
+                    <th>Reason of Request</th>
+                    <th>Welder Validity</th>
+                    <th>Welder Status</th>
+                    <th>Certificate</th>
+                    <th>Card</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="status-blue">
+                    <td><input type="checkbox"></td>
+                    <td>5500002806</td>
+                    <td>ACTION SECURITY SYSTEM PVT LTD</td>
+                    <td>AMIT YADAV<br><small>(SR OFFICER-EIC)</small></td>
+                    <td>DEEPAK GUPTA</td>
+                    <td>879117</td>
+                    <td>Gail Pads and Gail Colon</td>
+                    <td>On testing</td>
+                    <td></td>
+                    <td>Welder Certificate Issued</td>
+                    <td><i class="bi bi-check-circle-fill text-light"></i></td>
+                    <td><i class="bi bi-x-circle-fill text-danger"></i></td>
+                </tr>
+                <tr class="status-green">
+                    <td><input type="checkbox"></td>
+                    <td>5500002806</td>
+                    <td>ACTION SECURITY SYSTEM PVT LTD</td>
+                    <td>AMIT YADAV<br><small>(SR OFFICER-EIC)</small></td>
+                    <td>RAJENDRA KUMAR</td>
+                    <td>934947</td>
+                    <td>Gail Pads and Gail Colon</td>
+                    <td>On testing</td>
+                    <td>25-Jun-2025</td>
+                    <td>Welder Certificate Issued</td>
+                    <td><i class="bi bi-check-circle-fill text-light"></i></td>
+                    <td><i class="bi bi-x-circle-fill text-danger"></i></td>
+                </tr>
+                <tr class="status-blue">
+                    <td><input type="checkbox"></td>
+                    <td>5500002895</td>
+                    <td>KE TECHNOMAC ENGINEERS</td>
+                    <td>DHAWAL BHADATHE<br><small>(SAFETY ENGINEER)</small></td>
+                    <td>AKSHAYKUMAR PANDE</td>
+                    <td>228776</td>
+                    <td>Gail Pads and Gail Colon</td>
+                    <td></td>
+                    <td></td>
+                    <td>Welder Certificate Issued</td>
+                    <td><i class="bi bi-check-circle-fill text-light"></i></td>
+                    <td><i class="bi bi-x-circle-fill text-danger"></i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+   
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#welderTable').DataTable({
+                "pageLength": 10,
+                "lengthMenu": [10, 20, 30, 40, 50],
+                "columnDefs": [
+                    { "orderable": false, "targets": [0, 10, 11] }
+                ]
+            });
+        });
+    </script>
+

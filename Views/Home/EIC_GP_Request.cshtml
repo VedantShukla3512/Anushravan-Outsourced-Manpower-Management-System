@@ -1,0 +1,78 @@
+﻿
+    <title>Worker's Gate Pass Suspension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        h2 {
+            margin-top: 30px;
+            font-size: 24px;
+        }
+
+        .highlight {
+            color: black;
+            font-weight: bold;
+        }
+
+        .bar {
+            background-color: #00bcd4;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 30px auto;
+            width: fit-content;
+            border-radius: 5px;
+        }
+
+            .bar label {
+                color: white;
+                font-weight: bold;
+            }
+
+            .bar select, .bar input[type="text"] {
+                padding: 7px 10px;
+                border: none;
+                border-radius: 4px;
+                min-width: 150px;
+            }
+
+            .bar button {
+                padding: 8px 20px;
+                background-color: #ff5722;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+                .bar button:hover {
+                    background-color: #e64a19;
+                }
+    </style>
+
+
+    <h2>Worker's Gate Pass <span class="highlight">Suspension</span></h2>
+
+    <div class="bar">
+        <label for="searchBy">Search By</label>
+        <select id="searchBy">
+            <option>Select</option>
+            <option value="id">Worker ID</option>
+            <option value="name">Name</option>
+            <option value="dept">Department</option>
+        </select>
+
+        <label for="details">Enter Details</label>
+        <input type="text" id="details" placeholder="Enter details...">
+
+        <button>CHECK</button>
+    </div>
+
